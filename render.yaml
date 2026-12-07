@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: minhduc-live-report-v6
+    runtime: node
+    plan: starter
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    disk:
+      name: minhduc-evidence
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        sync: false
+      - key: APP_TOKEN
+        generateValue: true
